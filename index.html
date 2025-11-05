@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mederogram | Propuesta de Marca (Venezuela)</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS Integrado -->
+    <style>
+        :root {
+            --color-background: #121212;
+            --color-surface: #1E1E1E;
+            --color-primary: #FFFFFF;
+            --color-secondary: #a0a0a0;
+            --color-accent: #00f7c0;
+            --color-accent-darker: #00d4a3;
+            --font-family: 'Poppins', sans-serif;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 32px;
+            --spacing-xl: 64px;
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-background);
+            color: var(--color-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: var(--spacing-xl) var(--spacing-md);
+        }
+        section {
+            padding: var(--spacing-xl) 0;
+        }
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: var(--spacing-md);
+            color: var(--color-primary);
+        }
+        h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+            color: var(--color-primary);
+        }
+        p {
+            color: var(--color-secondary);
+            margin-bottom: var(--spacing-lg);
+            max-width: 65ch;
+        }
+        .text-accent {
+            color: var(--color-accent);
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: #000;
+        }
+        .btn-primary:hover {
+            background-color: var(--color-accent-darker);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 247, 192, 0.2);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+        .btn-secondary:hover {
+            background-color: var(--color-accent);
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 247, 192, 0.2);
+        }
+
+        /* --- Header --- */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: var(--spacing-md) 0;
+            background-color: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .main-header.scrolled {
+             box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        .logo img {
+            height: 35px;
+            width: auto;
+            display: block;
+        }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+        .main-nav a {
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .main-nav a:hover, .main-nav a.active {
+            color: var(--color-accent);
+        }
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* --- Hero --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        #hero .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #hero h1 {
+            max-width: 800px;
+        }
+        #hero p {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        /* --- Planes --- */
+        .plans-grid {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+        .plan-card {
+            background-color: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 340px;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+        .plan-card h3 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+            text-align: center;
+        }
+        .plan-benefit {
+            font-size: 0.95rem;
+            color: var(--color-secondary);
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+            min-height: 40px;
+            font-style: italic;
+            padding: 0 var(--spacing-sm);
+        }
+        .plan-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: var(--spacing-sm);
+            text-align: center;
+        }
+        .payment-plan {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--color-secondary);
+            text-align: center;
+            margin: 0 0 var(--spacing-md) 0;
+            padding: 0;
+        }
+        .plan-card .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--color-secondary);
+        }
+        .plan-card ul {
+            list-style: none;
+            margin: var(--spacing-md) 0 var(--spacing-lg) 0;
+            flex-grow: 1; 
+        }
+        .plan-card ul li {
+            color: var(--color-secondary);
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            padding-left: 28px;
+        }
+        .plan-card ul li::before {
+            content: '✔';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+        .plan-card ul li.plus {
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+         .plan-card ul li.plus::before {
+            content: '+';
+            font-weight: 700;
+         }
+        .plan-card ul li.bonus-item {
+            font-weight: 500;
+            color: var(--color-accent);
+        }
+         .plan-card ul li.bonus-item::before {
+            content: '★';
+            font-weight: 700;
+         }
+        .plan-card .btn {
+            text-align: center;
+            width: 100%;
+        }
+        .plan-card.popular {
+            transform: scale(1.05);
+            border-color: var(--color-accent);
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 247, 192, 0.2);
+        }
+        
+        /* --- Extras --- */
+        #extras {
+            border-top: 1px solid var(--color-surface);
+        }
+        .extras-list {
+            max-width: 800px;
+            margin: var(--spacing-xl) auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+        .extra-item {
+            background: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: 12px;
+            border-left: 4px solid var(--color-accent);
+        }
+        .extra-item h3 {
+            font-size: 1.3rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+        .extra-item p {
+            margin: 0;
+            color: var(--color-secondary);
+        }
+        
+        /* --- Contacto --- */
+        #contacto {
+             border-top: 1px solid var(--color-surface);
+        }
+        #contacto .container {
+            text-align: center;
+        }
+        #contacto p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .social-links {
+            margin-top: var(--spacing-lg);
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-lg);
+        }
+        .social-links a {
+            color: var(--color-secondary);
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .social-links a:hover {
+            color: var(--color-accent);
+            transform: scale(1.2);
+        }
+        
+        /* --- Footer --- */
+        footer {
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-secondary);
+        }
+
+        /* --- Animaciones --- */
+        .animate-on-scroll {
+            opacity: 0;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in {
+            transform: translateY(20px);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--color-background);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+            .main-nav.active {
+                display: flex;
+            }
+            .main-nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav a {
+                font-size: 1.5rem;
+            }
+            .mobile-menu-toggle {
+                display: block;
+            }
+            #hero {
+                padding-top: 80px;
+            }
+            .plan-card.popular {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="nav-wrapper">
+            <a href="#" class="logo">
+                <img src="https://i.postimg.cc/MGK4VmfB/logo-juan-medero-png.png" alt="Mederogram Logo" onerror="this.style.display='none'">
+                <span class="logo-text">mederogram<span class="text-accent">.</span></span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#planes">Planes de Marca</a></li>
+                    <li><a href="#extras">Servicios Extra</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <!-- AÑADIDO: Enlace al portafolio -->
+                    <li><a href="https://mederogram.github.io/PORTFOLIO_2025_WEB/" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-toggle" aria-label="Abrir menú">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 6H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 18H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="hero">
+            <div class="container animate-on-scroll fade-in">
+                <h1>Tu Marca Profesional<br>Comienza <span class="text-accent">Aquí.</span></h1>
+                <p>Soluciones de branding y diseño web para emprendedores en Venezuela.</p>
+                <a href="#planes" class="btn btn-primary">Ver Planes de Marca</a>
+            </div>
+        </section>
+
+        <section id="planes">
+            <div class="container">
+                <h2 class="animate-on-scroll fade-in">Planes de Identidad de Marca</h2>
+                
+                <div class="plans-grid">
+                    
+                    <!-- Plan 1: Esencial -->
+                    <div class="plan-card animate-on-scroll fade-in" style="transition-delay: 100ms;">
+                        <h3>Paquete Esencial</h3>
+                        <p class="plan-benefit">La base visual sólida para iniciar tu negocio con una imagen profesional.</p>
+                        <ul>
+                            <li>Identidad de Marca (Logo principal, secundario)</li>
+                            <li>Paleta de Colores y Tipografías</li>
+                            <li>Diseño de Imagen de Perfil (para RRSS)</li>
+                            <li>Guía de Marca Simple (1 pág. PDF)</li>
+                        </ul>
+                        <div class="price">$250 <span>USD</span></div>
+                        <p class="payment-plan">Pago 50% para iniciar, 50% contra entrega.</p>
+                        <a href="#contacto" class="btn btn-secondary">Contactar</a>
+                    </div>
+                    
+                    <!-- Plan 2: Profesional (Popular) -->
+                    <div class="plan-card popular animate-on-scroll fade-in" style="transition-delay: 200ms;">
+                        <h3>Paquete Profesional</h3>
+                        <p class="plan-benefit">La solución completa para tu producto, empaques y delivery.</p>
+                        <ul>
+                            <li>Identidad de Marca (Logo principal, secundario)</li>
+                            <li>Paleta de Colores y Tipografías</li>
+                            <li>Diseño de Imagen de Perfil (para RRSS)</li>
+                            <li>Guía de Marca Simple (1 pág. PDF)</li>
+                            <li class="plus">Diseño de Etiqueta o Sticker (1 producto)</li>
+                            <li class="plus">Diseño de Empaque (Bolsa o Caja)</li>
+                            <li class="bonus-item"><strong>¡Bono!</strong> Diseño de Tarjeta de Presentación Digital</li>
+                        </ul>
+                        <div class="price">$380 <span>USD</span></div>
+                        <p class="payment-plan">Pago 50% para iniciar, 50% contra entrega.</p>
+                        <a href="#contacto" class="btn btn-primary">Contactar</a>
+                    </div>
+                    
+                    <!-- Plan 3: Premium (Actualizado) -->
+                    <div class="plan-card animate-on-scroll fade-in" style="transition-delay: 300ms;">
+                        <h3>Paquete Premium</h3>
+                        <p class="plan-benefit">Presencia digital completa: de la marca a la venta online.</p>
+                        <ul>
+                            <li>Identidad de Marca (Logo principal, secundario)</li>
+                            <li>Paleta de Colores y Tipografías</li>
+                            <li>Diseño de Imagen de Perfil (para RRSS)</li>
+                            <li>Guía de Marca Simple (1 pág. PDF)</li>
+                            <li class="plus">Diseño de Etiqueta o Sticker (1 producto)</li>
+                            <li class="plus">Diseño de Empaque (Bolsa o Caja)</li>
+                            <li class="plus"><strong>Mini-Sitio Web de Pedidos (1 pág.)</strong></li>
+                            <li class="plus"><strong>Sistema de Pedidos vía WhatsApp</strong></li>
+                            <li class="plus"><strong>Integración de Métodos de Pago (Zelle, PayPal, etc)</strong></li>
+                        </ul>
+                        <div class="price">$650 <span>USD</span></div>
+                        <p class="payment-plan">Pago 50% para iniciar, 50% contra entrega.</p>
+                        <a href="#contacto" class="btn btn-secondary">Contactar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="extras">
+            <div class="container">
+                <h2 class="animate-on-scroll fade-in">¿Necesitas algo más?</h2>
+                <div class="extras-list">
+                    <div class="extra-item animate-on-scroll fade-in" style="transition-delay: 100ms;">
+                        <h3>Diseño de Menú / Catálogo Digital</h3>
+                        <p>Diseñamos tu menú o catálogo en PDF interactivo, listo para enviar por WhatsApp.</p>
+                    </div>
+                    <div class="extra-item animate-on-scroll fade-in" style="transition-delay: 200ms;">
+                        <h3>Sitio Web E-commerce Completo</h3>
+                        <p>Llevamos tu negocio al siguiente nivel con un sitio web con carrito de compras (Shopify / WordPress).</p>
+                    </div>
+                    <div class="extra-item animate-on-scroll fade-in" style="transition-delay: 300ms;">
+                        <h3>Gestión de Contenido Mensual</h3>
+                        <p>Nos encargamos del diseño de tus publicaciones mensuales para Instagram (precio a convenir).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <div class="container animate-on-scroll fade-in">
+                <h2>Hablemos de tu Proyecto.</h2>
+                <p>¿Listo para llevar tu marca al siguiente nivel? Contáctame y construyamos algo increíble juntos.</p>
+                <a href="mailto:medero341@gmail.com" class="btn btn-primary" style="margin-top: 16px;">ENVIAR UN CORREO</a>
+                
+                <div class="social-links">
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/584121992302" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+                        </svg>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/mederogram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2025 Mederogram | Diseño y Desarrollo</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Header con Sombra al hacer Scroll ---
+            const header = document.querySelector('.main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // --- Menú Móvil (Hamburguesa) ---
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+            const navWrapper = document.querySelector('.nav-wrapper');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+                // Cambia el ícono a 'X' cuando el menú está activo
+                if (mainNav.classList.contains('active')) {
+                    menuToggle.innerHTML = `
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 6L6 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6 6L18 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>`;
+                } else {
+                    menuToggle.innerHTML = `
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 12H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3 6H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3 18H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>`;
+                }
+            });
+            
+            // Cierra el menú móvil al hacer clic en un enlace
+            const navLinks = document.querySelectorAll('.main-nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        menuToggle.innerHTML = `
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 12H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3 6H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3 18H21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>`;
+                    }
+                });
+            });
+
+            // --- Animaciones al Hacer Scroll (Intersection Observer) ---
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>
